@@ -55,18 +55,12 @@ if (cluster.isPrimary) {
           return;
         }
         if (deleteCode == "bestspark") {
-          console.log(
-            "correct code, attempting deletion on message",
-            clientOffset
-          );
           let result = await db.run(
             `DELETE FROM messages WHERE id = ?`,
             clientOffset
           );
           // console.log("after deletion, testing");
           io.emit("delete chat message", clientOffset);
-        } else {
-          console.log("wrong delete code, got", deleteCode);
         }
       } catch (e) {
         if (e.errno === 19 /* SQLITE_CONSTRAINT */) {
@@ -96,7 +90,6 @@ if (cluster.isPrimary) {
         }
         return;
       }
-      console.log(result.lastID);
       io.emit("chat message", msg, result.lastID, username);
       callback();
     });
